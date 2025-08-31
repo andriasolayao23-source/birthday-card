@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy 20th Birthday — Card</title>
+<style>
+  :root{
+    --bg1:#d9f1ff;
+    --bg2:#fef6e4;
+    --card:#ffffff;
+    --accent:#0077b6;
+    --gold:#ffb703;
+    --paper-shadow: 0 20px 40px rgba(13,12,20,0.15);
+    --card-width:920px;
+  }
+
+  html,body{
+    height:100%;margin:0;
+    font-family: "Poppins","Segoe UI",Arial;
+    background: linear-gradient(135deg,var(--bg1) 0%,var(--bg2) 100%);
+  }
+  .scene{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:40px;
+  }
+
+  .card-wrap{width:100%;max-width:var(--card-width);}
+  .card{
+    background:linear-gradient(180deg, #ffffff 0%, var(--card) 100%);
+    border-radius:20px;
+    padding:34px;
+    box-shadow: var(--paper-shadow);
+    display:flex;
+    gap:30px;
+    align-items:center;
+    position:relative;
+  }
+
+  /* left side */
+  .content{flex:1;min-width:380px;}
+  .title{
+    font-size:32px;
+    margin:0 0 8px 0;
+    font-weight:900;
+    background: linear-gradient(90deg,#ff6b6b,#f7b32b,#38b000);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow:2px 2px 6px rgba(0,0,0,0.15);
+  }
+  .subtitle{
+    color:#444;
+    font-weight:700;
+    margin:0 0 18px 0;
+    font-size:18px;
+    background: linear-gradient(90deg,#0096c7,#48cae4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .message{
+    background:#f8fbff;
+    padding:22px;
+    border-radius:14px;
+    line-height:1.7;
+    box-shadow: inset 0 6px 12px rgba(0,0,0,0.05);
+  }
+  .message p{
+    margin:10px 0;
+    font-size:16px;
+    color:#222;
+  }
+  .message strong{
+    color:#d62828;
+    font-weight:700;
+    text-shadow:1px 1px 4px rgba(0,0,0,0.1);
+  }
+
+  /* right side */
+  .right-col{
+    width:320px;min-width:260px;
+    position:relative;display:flex;align-items:center;justify-content:center;
+  }
+
+  /* 3D Cake */
+  .cake-wrap{
+    width:220px;height:260px;position:relative;
+    animation: floatY 4s ease-in-out infinite;
+  }
+  @keyframes floatY{
+    0%{transform: translateY(0);}
+    50%{transform: translateY(-14px);}
+    100%{transform: translateY(0);}
+  }
+
+  .cake-base{
+    position:absolute;left:50%;transform:translateX(-50%);
+    bottom:12px;width:180px;height:120px;
+    background:linear-gradient(180deg,#90e0ef,#0077b6);
+    border-radius:20px;
+    box-shadow: inset -10px -8px 20px rgba(0,0,0,0.25), 0 15px 30px rgba(0,0,0,0.25);
+  }
+  .cake-decor{
+    position:absolute;left:50%;transform:translateX(-50%);
+    bottom:120px;width:160px;height:70px;
+    background:linear-gradient(180deg,#ffffff,#ffd6a5);
+    border-radius:18px;
+    box-shadow: inset 0 -6px 12px rgba(0,0,0,0.15);
+  }
+  .drip{
+    position:absolute;bottom:92px;left:50%;transform:translateX(-50%);
+    width:160px;height:40px;
+  }
+  .drip:before,.drip:after{
+    content:"";position:absolute;border-radius:50%;
+    background:linear-gradient(180deg,#ffb703,#fb8500);
+    width:34px;height:34px;bottom:0;
+  }
+  .drip:before{left:20px;}
+  .drip:after{right:20px;}
+
+  /* candle */
+  .candle{
+    position:absolute;left:50%;transform:translateX(-50%);
+    bottom:188px;width:18px;height:44px;border-radius:6px;
+    background:linear-gradient(180deg,#fff,#e6e6e6);
+    display:flex;align-items:flex-start;justify-content:center;
+    box-shadow:0 4px 8px rgba(0,0,0,0.2);
+  }
+  .flame{
+    width:18px;height:22px;border-radius:50% 50% 40% 40%;
+    margin-top:-6px;
+    background: radial-gradient(circle at 35% 35%, #fff2a6 0%, #ffd966 30%, #ff9933 70%, #cc6600 100%);
+    animation: flicker 1.2s infinite;
+  }
+  @keyframes flicker{
+    0%{transform: translateY(0) scale(1);}
+    50%{transform: translateY(-2px) scale(1.05);}
+    100%{transform: translateY(0) scale(1);}
+  }
+
+  /* confetti */
+  .confetti{position:absolute;inset: -40px -40px auto auto;width:240px;height:260px;pointer-events:none;}
+  .confetti span{
+    position:absolute;border-radius:2px;opacity:.95;
+    animation: confettiFall 4.6s linear infinite;
+  }
+  @keyframes confettiFall{
+    0%{transform: translateY(-40px) rotate(0deg);opacity:1;}
+    100%{transform: translateY(180px) rotate(720deg);opacity:0.2;}
+  }
+
+  .paper-stamp{
+    position:absolute;right:36px;top:20px;
+    font-weight:800;color:rgba(255,0,0,0.15);
+    font-size:84px;transform:rotate(-10deg);
+  }
+
+  @media (max-width:900px){
+    .card{flex-direction:column;align-items:center;padding:22px;}
+    .right-col{order:2;margin-top:12px;}
+  }
+</style>
+</head>
+<body>
+<div class="scene">
+  <div class="card-wrap">
+    <div class="card">
+      <div class="content">
+        <h1 class="title">💖 Happy 20th Birthday to the most amazing man in my life! 💖</h1>
+        <div class="subtitle">For my boyfriend — with love & pride</div>
+
+        <div class="message">
+          <p>Today is so special because it marks the day you came into this world, and I can’t help but feel grateful that I get to love someone as incredible as you. You’re more than just my boyfriend—you’re my inspiration, my comfort, and my greatest blessing.</p>
+          <p>At 20, you’ve already proven how hardworking, determined, and strong you are. You never give up on your goals, and you always give your best in everything you do. That’s one of the many reasons why I admire you so much. But beyond all your achievements, what I love most is your heart—so sweet, caring, and genuine. You make people around you feel loved and valued, and I feel lucky every day to be the one who receives the most of that love.</p>
+          <p>As you enter this new chapter of your life, I hope it’s filled with even more success, happiness, and blessings. I’ll always be here to support your dreams, to cheer you on, and to love you through everything—good or bad.</p>
+          <p><strong>Happiest birthday, my love—you deserve the world and more! ❤️✨</strong></p>
+        </div>
+      </div>
+
+      <div class="right-col">
+        <div class="cake-wrap">
+          <div class="confetti" id="confettiArea"></div>
+          <div class="cake-decor"></div>
+          <div class="drip"></div>
+          <div class="candle"><div class="flame"></div></div>
+          <div class="cake-base"></div>
+        </div>
+        <div class="paper-stamp">20</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Confetti generator
+  const confettiArea = document.getElementById('confettiArea');
+  const colors = ['#ff6b6b','#ffd60a','#38b000','#0096c7','#9d4edd'];
+  for(let i=0;i<25;i++){
+    const s=document.createElement('span');
+    s.style.left = Math.round(Math.random()*80) + 'px';
+    s.style.top = Math.round(Math.random()*10) + 'px';
+    s.style.background = colors[i % colors.length];
+    s.style.animationDelay = (Math.random()*2)+'s';
+    s.style.width = (6 + Math.round(Math.random()*8))+'px';
+    s.style.height = (10 + Math.round(Math.random()*12))+'px';
+    confettiArea.appendChild(s);
+  }
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
